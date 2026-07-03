@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern & Profesyonel Web Sitesi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ANA SAYFAYLA BİREBİR EŞİTLENMİŞ MENÜ -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">Fit<span>Lezzetler</span></a>
+
+            <ul class="nav-list">
+                <li><a href="index.html" class="active">Anasayfa</a></li>
+                <li><a href="yuksek-protein.html">Yüksek Protein</a></li>
+                <li><a href="dusuk-kalori.html">Düşük Kalori</a></li>
+                <li><a href="ketojenik.html">Ketojenik</a></li>
+                <li><a href="javascript:void(0)" id="macroBtn" class="nav-btn">Makro Hesapla</a></li>
+            </ul>
+
+            <button class="menu-toggle" id="mobile-menu" aria-label="Menüyü Aç">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- KATEGORİ BAŞLIĞI -->
+    <section style="padding: 120px 20px 40px 20px; text-align: center; background-color: var(--bg-light);">
+        <h1 style="color: var(--text-color); font-size: 36px; margin-bottom: 10px;">🍗 Yüksek Proteinli Tarifler</h1>
+        <p style="color: #64748b; max-width: 600px; margin: 0 auto;">Kas yapılanmasını destekleyen, spor sonrası kayıpları önleyen bol proteinli ve makroları hesaplanmış özel lezzetler.</p>
+    </section>
+
+    <!-- TARİFLER LİSTESİ -->
+    <section class="portfolio" style="padding: 40px 20px;">
+        <div class="portfolio-container">
+            <div class="portfolio-grid">
+                
+                <!-- 1. Tarif -->
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80" alt="Fit Tavuk">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <span>42g Protein / 420 kcal</span>
+                            <h3>Kinoalı Fit Tavuk Kasesi</h3>
+                            <p>Izgara tavuk göğsü, taze kinoa ve avokado dilimleriyle tam bir kas dostu öğün.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Tarif -->
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80" alt="Fit Et">
+                    <div class="portfolio-overlay">
+                        <div class="portfolio-info">
+                            <span>38g Protein / 490 kcal</span>
+                            <h3>Fırınlanmış Kuşbaşılı Fit Biftek</h3>
+                            <p>Yağsız dana eti, fırınlanmış kuşkonmaz ve tatlı patates püresi eşliğinde.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 FitLezzetler. Tüm Hakları Saklıdır.</p>
+            <p>Sağlıklı beslenin, fit kalın, mutlu yaşayın! 🥑💪</p>
+        </div>
+    </footer>
+
+</body>
+</html>

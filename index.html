@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern & Profesyonel Web Sitesi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+        <nav class="navbar">
+            <div class="logo">
+    <a href="index.html">Fit<span>Lezzetler</span></a>
+            </div>
+
+            <ul class="nav-list">
+                <li><a href="index.html" class="active">Anasayfa</a></li>
+                <li><a href="yuksek-protein.html">Yüksek Protein</a></li>
+                <li><a href="dusuk-kalori.html">Düşük Kalori</a></li>
+                <li><a href="ketojenik.html">Ketojenik</a></li>
+                <li><a href="javascript:void(0)" id="macroBtn" class="nav-btn">Makro Hesapla</a></li>
+            </ul>
+
+            <button class="menu-toggle" id="mobile-menu" aria-label="Menüyü Aç">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- YEMEK SİTESİ HERO (GİRİŞ) BÖLÜMÜ -->
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <!-- Seçtiğin Nefis Kase Görseli Tam Başlığın Üstüne Geliyor -->
+                    <img src="https://i.pinimg.com/736x/ce/bd/eb/cebdeb594231ed8b77af229b9f62d3d0.jpg" class="hero-bowl-img" alt="Fit Smoothie Bowl">
+
+                    <h1>Hem Fit Kalın <br><span>Hem Lezzetten Ödün Vermeyin!</span></h1>
+                    <p>Diyet yapmak zor olmak zorunda değil. Sağlıklı beslenmeyi kolay, lezzetli ve sürdürülebilir hale getiriyoruz.</p>
+                    
+                    <div class="hero-btns">
+                        <a href="tum-tarifler.html" class="btn btn-primary">Tarif Listesi</a>
+                        <a href="kalori-cetveli.html" class="btn btn-secondary">Kalori Cetveli</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FİT TARİF KATEGORİLERİ BÖLÜMÜ -->
+        <section class="services">
+            <div class="services-container">
+                
+                <div class="section-title">
+                    <h2>Hedefine Uygun Tarifler</h2>
+                    <p>Beslenme düzenine ve spor hedeflerine en uygun lezzet kategorisini seç.</p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- 1. Kategori: Yüksek Protein -->
+                    <div class="service-card">
+                        <div class="service-icon">🍗</div>
+                        <h3>Yüksek Protein</h3>
+                        <p>Kas yapılanmasını destekleyen, spor sonrası kayıpları önleyen tavuk, kırmızı et ve baklagil ağırlıklı fit tarifler.</p>
+                    </div>
+
+                    <!-- 2. Kategori: Düşük Kalori -->
+                    <div class="service-card">
+                        <div class="service-icon">🥗</div>
+                        <h3>Düşük Kalori / Diyet</h3>
+                        <p>Yağ yakım sürecini hızlandıran, lif oranı yüksek, seni uzun süre tok tutacak kalori kontrollü hafif öğünler.</p>
+                    </div>
+
+                    <!-- 3. Kategori: Fit Atıştırmalıklar -->
+                    <div class="service-card">
+                        <div class="service-icon">🍓</div>
+                        <h3>Sağlıklı Atıştırmalık</h3>
+                        <p>Rafine şekersiz, yulaf ve fıstık ezmesiyle zenginleştirilmiş, diyet bozmayan sporcu dostu tatlı krizleri çözümleri.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FİT LEZZETLER FOOTER (ALT BİLGİ) -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 FitLezzetler. Tüm Hakları Saklıdır.</p>
+            <p>Sağlıklı beslenin, fit kalın, mutlu yaşayın! 🥑💪</p>
+            <div class="footer-socials">
+                <a href="#">Instagram</a> | 
+                <a href="#">YouTube</a> | 
+                <a href="#">Pinterest</a>
+            </div>
+        </div>
+    </footer>
+<!-- MAKRO HESAPLAMA MODAL (AÇILIR PENCERE) ALANI -->
+    <div id="macroModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Fit Makro Hesaplayıcı</h2>
+            <p>Günlük kalori ve makro ihtiyacını hemen öğren.</p>
+            
+            <form id="macroForm">
+                <div class="form-group">
+                    <label for="weight">Kilo (kg):</label>
+                    <input type="number" id="weight" required placeholder="Örn: 70">
+                </div>
+                <div class="form-group">
+                    <label for="height">Boy (cm):</label>
+                    <input type="number" id="height" required placeholder="Örn: 175">
+                </div>
+                <div class="form-group">
+                    <label for="age">Yaş:</label>
+                    <input type="number" id="age" required placeholder="Örn: 25">
+                </div>
+                <div class="form-group">
+                    <label for="goal">Hedefiniz:</label>
+                    <select id="goal">
+                        <option value="lose">Yağ Yakımı (Diyet)</option>
+                        <option value="maintain">Kilo Koruma</option>
+                        <option value="gain">Kas Kazanımı (Bulk)</option>
+                    </select>
+                </div>
+                <button type="button" onclick="hesaplaMakro()" class="btn btn-primary" style="width: 100%; margin-top: 15px;">Hesapla</button>
+            </form>
+
+            <!-- Sonuçların Görüneceği Gizli Alan -->
+            <div id="macroResult" class="macro-result" style="display: none; margin-top: 20px;">
+                <h3>Sizin İçin Fit Rapor:</h3>
+                <p id="resCalorie" style="font-weight: bold; color: var(--secondary-color);"></p>
+                <div class="macro-bars">
+                    <p id="resProtein">🍗 Protein: -</p>
+                    <p id="resCarb">🍚 Karbo: -</p>
+                    <p id="resFat">🥑 Yağ: -</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>

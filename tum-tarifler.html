@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern & Profesyonel Web Sitesi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+        <nav class="navbar">
+            <div class="logo">
+    <a href="index.html">Fit<span>Lezzetler</span></a>
+            </div>
+
+            <ul class="nav-list">
+                <li><a href="index.html" class="active">Anasayfa</a></li>
+                <li><a href="yuksek-protein.html">Yüksek Protein</a></li>
+                <li><a href="dusuk-kalori.html">Düşük Kalori</a></li>
+                <li><a href="ketojenik.html">Ketojenik</a></li>
+                <li><a href="javascript:void(0)" id="macroBtn" class="nav-btn">Makro Hesapla</a></li>
+            </ul>
+
+            <button class="menu-toggle" id="mobile-menu" aria-label="Menüyü Aç">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- TARİF ARAMA VE LİSTELEME ALANI (ORTALANMIŞ AKIŞ) -->
+    <main class="search-container">
+        
+        <div class="search-box-wrapper">
+            <input type="text" id="recipeSearch" placeholder="Tarif ara..." onkeyup="filterRecipes()">
+            <i class="fa-solid fa-magnifying-glass search-icon" id="searchIcon"></i>
+            <i class="fa-solid fa-xmark clear-icon" id="clearIcon" onclick="clearSearch()" style="display: none;"></i>
+        </div>
+
+        <div id="popularCategories" class="category-section">
+            <h3 class="section-title">Popüler Kategoriler</h3>
+            <ul class="category-list">
+                <li><i class="fa-solid fa-seedling category-flower"></i> Kahvaltı</li>
+                <li><i class="fa-solid fa-seedling category-flower"></i> Öğle Yemeği</li>
+                <li><i class="fa-solid fa-seedling category-flower"></i> Akşam Yemeği</li>
+                <li><i class="fa-solid fa-seedling category-flower"></i> Vegan</li>
+                <li><i class="fa-solid fa-seedling category-flower"></i> Proteinden Zengin</li>
+                <li><i class="fa-solid fa-seedling category-flower"></i> Düşük Karbonhidratlı</li>
+                <li><i class="fa-solid fa-seedling category-flower"></i> Yağ Oranı Düşük</li>
+            </ul>
+        </div>
+
+        <div id="searchResultsSection" class="results-section">
+            <ul class="recipe-list" id="recipeList">
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Bagel</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Brownie Yulaf</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Cocostar Yulaf</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Çilekli Yulaf</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Çıtır Tavuk Cipsi</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Elmalı Tarçınlı Yulaf</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Fit Tiramisu</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Fit Tiramisu Topları</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Fit Yulaflı Poğaça</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Fırında Avokadolu Yumurta</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Fırında Yulaflı Kurabiye</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Fırınlanmış Havuçlu Yulaflı Kek</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Havuçlu Tarçınlı Yulaf</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Kabak Mücver</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Kakaolu Kurabiye</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Limonlu Cheesecake Yulaf</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Limonlu Fit Kek</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Lokmalık Dankek</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Muzlu Yulaflı Pankek</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Nohutlu Yoğurtlu Salata</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Sağlıklı Ekmek</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Sağlıklı Fresh Salata</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Sağlıklı Kek</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Tam Buğday Makarnalı Salata</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Tavada Yulaf Pizza</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Tavuklu Salata</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Vişneli Brownie</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Yoğurtlu Salatalık</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Yulaf Bazlama</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Yulaflı Enerji Topları</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Yulaflı Tost</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Yeşil Mercimek Lavaşı</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Yüksek Proteinli Brownie</a></li>
+                <li class="recipe-item"><i class="fa-solid fa-seedling recipe-flower"></i><a href="#" class="recipe-link">Yüksek Proteinli Krep</a></li>
+            </ul>
+            
+            <div id="noResult" class="no-result-message" style="display: none;">
+                <p>Hmm, bunu henüz denemedik! Neden başka bir şey aramıyorsun?</p>
+            </div>
+        </div>
+
+    </main>
+<script>
+        function filterRecipes() {
+    var input = document.getElementById('recipeSearch');
+    var filter = input.value.toLowerCase();
+    var popularCategories = document.getElementById('popularCategories');
+    var recipeList = document.getElementById('recipeList');
+    var li = recipeList.getElementsByClassName('recipe-item');
+    var noResult = document.getElementById('noResult');
+    
+    var searchIcon = document.getElementById('searchIcon');
+    var clearIcon = document.getElementById('clearIcon');
+    
+    var hasVisibleRecipe = false;
+
+    // Kutu boşsa: Kategorileri göster, listeyi gizle, çarpıyı gizle, büyüteci göster
+    if (filter === "") {
+        popularCategories.style.display = "block";
+        recipeList.style.display = "none";
+        noResult.style.display = "none";
+        searchIcon.style.display = "block";  
+        clearIcon.style.display = "none";   
+        return;
+    } else {
+        // Kutuda yazı varsa: Kategorileri gizle, listeyi aç, büyüteci gizle, çarpıyı göster
+        popularCategories.style.display = "none";
+        recipeList.style.display = "block";
+        searchIcon.style.display = "none";  
+        clearIcon.style.display = "block";   
+    }
+
+    // Filtreleme döngüsü
+    for (var i = 0; i < li.length; i++) {
+        var a = li[i].getElementsByClassName('recipe-link')[0];
+        var txtValue = a.textContent || a.innerText;
+        
+        if (txtValue.toLowerCase().indexOf(filter) > -1) {
+            li[i].style.display = "flex";
+            hasVisibleRecipe = true;
+        } else {
+            li[i].style.display = "none";
+        }
+    }
+
+    if (hasVisibleRecipe) {
+        noResult.style.display = "none";
+    } else {
+        noResult.style.display = "block";
+    }
+}
+
+// Çarpıya basınca tetiklenen silme fonksiyonu
+function clearSearch() {
+    var input = document.getElementById('recipeSearch');
+    input.value = ""; // Kutunun içindeki tüm yazıyı komple siler
+    filterRecipes();  // Sayfayı eski haline döndürmek için filtreyi sıfırlar
+    input.focus();    // Silme işleminden sonra imleci tekrar kutunun içinde tutar
+}
+
+        // Sayfa ilk açıldığında tarif listesi gizli gelsin
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById('recipeList').style.display = "none";
+        });
+    </script>
+</body>
+</html>

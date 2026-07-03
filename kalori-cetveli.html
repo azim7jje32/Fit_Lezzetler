@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern & Profesyonel Web Sitesi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ÜST MENÜ -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+            <a href="index.html">Fit<span>Lezzetler</span></a>
+            </div>
+
+            <ul class="nav-list">
+                <li><a href="index.html" class="active">Anasayfa</a></li>
+                <li><a href="yuksek-protein.html">Yüksek Protein</a></li>
+                <li><a href="dusuk-kalori.html">Düşük Kalori</a></li>
+                <li><a href="ketojenik.html">Ketojenik</a></li>
+                <li><a href="javascript:void(0)" id="macroBtn" class="nav-btn">Makro Hesapla</a></li>
+            </ul>
+
+            <button class="menu-toggle" id="mobile-menu" aria-label="Menüyü Aç">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </nav>
+    </header>
+
+
+    <!-- ANA PANEL (İKİ SÜTUNLU DÜZEN) -->
+    <main class="tracker-wrapper">
+        
+        <!-- ÜST BÖLÜM: BUGÜNKÜ ANA DURUM (BÜTÇE) -->
+        <div class="premium-budget-card">
+            
+            <div class="budget-main-row">
+                <div class="budget-info-side">
+                    <div class="info-line">
+                        <span class="dot blue"></span>
+                        <div class="info-text"><span>Hedef Kalori</span><b id="targetCal">2000</b></div>
+                    </div>
+                    <div class="info-line">
+                        <span class="dot orange"></span>
+                        <div class="info-text"><span>Alınan Kalori</span><b id="totalCal">0</b></div>
+                    </div>
+                </div>
+
+                <div class="budget-circle-side">
+                    <div class="progress-circle-wrapper">
+                        <svg class="progress-ring" width="140" height="140">
+                            <circle class="progress-ring__background" stroke="#edf2f7" stroke-width="10" fill="transparent" r="60" cx="70" cy="70"/>
+                            <circle class="progress-ring__bar" id="circleProgress" stroke="#2ecc71" stroke-width="10" fill="transparent" r="60" cx="70" cy="70"/>
+                        </svg>
+                        <div class="circle-content">
+                            <span class="circle-num" id="remainingCal">2000</span>
+                            <span class="circle-label">Kalan kcal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="premium-macro-grid">
+                
+                <div class="macro-progress-card">
+                    <div class="macro-header">
+                        <span class="m-title">Karbonhidrat</span>
+                        <span class="m-values"><span id="takenCarb">0</span> / <span id="targetCarb">200</span>g</span>
+                    </div>
+                    <div class="p-bar-bg"><div class="p-bar-fill carb-fill" id="carbBar" style="width: 0%"></div></div>
+                    <span class="m-rem-text">Kalan: <b id="remCarb">200</b>g</span>
+                </div>
+
+                <div class="macro-progress-card">
+                    <div class="macro-header">
+                        <span class="m-title">Protein</span>
+                        <span class="m-values"><span id="takenProt">0</span> / <span id="targetProt">120</span>g</span>
+                    </div>
+                    <div class="p-bar-bg"><div class="p-bar-fill protein-fill" id="proteinBar" style="width: 0%"></div></div>
+                    <span class="m-rem-text">Kalan: <b id="remProt">120</b>g</span>
+                </div>
+
+                <div class="macro-progress-card">
+                    <div class="macro-header">
+                        <span class="m-title">Yağ</span>
+                        <span class="m-values"><span id="takenFat">0</span> / <span id="targetFat">70</span>g</span>
+                    </div>
+                    <div class="p-bar-bg"><div class="p-bar-fill fat-fill" id="fatBar" style="width: 0%"></div></div>
+                    <span class="m-rem-text">Kalan: <b id="remFat">70</b>g</span>
+                </div>
+
+            </div>
+        </div>
+            
+            <!-- SOL SÜTUN: BESİN ARAMA VE SEÇME -->
+            <div class="left-column">
+                <div class="search-box-wrapper">
+                    <input type="text" id="foodSearch" placeholder="Yediğiniz besini arayın..." onkeyup="filterFoods()">
+                    <i class="fa-solid fa-magnifying-glass search-icon" id="searchIcon"></i>
+                    <i class="fa-solid fa-xmark clear-icon" id="clearIcon" onclick="clearFoodSearch()" style="display: none;"></i>
+                </div>
+
+                <div class="food-list" id="foodList">
+
+                    <!-- Kaşar Peyniri -->
+                    <div class="food-item" data-name="kaşar peyniri" data-base-gram="20" data-base-cal="70" data-base-carb="0.5" data-base-prot="5.4" data-base-fat="5" data-unit="Dilim">
+                        <div class="food-info">
+                            <span class="food-title">Kaşar Peyniri</span>
+                            <span class="food-meta"><span class="g-val">20</span>g (<span class="q-val">1</span> Dilim)</span>
+                            <span class="food-macros">P: <span class="p-val">5.4</span>g | K: <span class="c-val">0.5</span>g | Y: <span class="f-val">5.0</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">70</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Süzme Peynir -->
+                    <div class="food-item" data-name="süzme peynir" data-base-gram="30" data-base-cal="45" data-base-carb="0.9" data-base-prot="3.3" data-base-fat="3" data-unit="Porsiyon">
+                        <div class="food-info">
+                            <span class="food-title">Süzme Peynir</span>
+                            <span class="food-meta"><span class="g-val">30</span>g (<span class="q-val">1</span> Porsiyon)</span>
+                            <span class="food-macros">P: <span class="p-val">3.3</span>g | K: <span class="c-val">0.9</span>g | Y: <span class="f-val">3.0</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">45</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Salatalık -->
+                    <div class="food-item" data-name="salatalık" data-base-gram="120" data-base-cal="18" data-base-carb="4.3" data-base-prot="0.8" data-base-fat="0.2" data-unit="Adet">
+                        <div class="food-info">
+                            <span class="food-title">Salatalık</span>
+                            <span class="food-meta"><span class="g-val">120</span>g (<span class="q-val">1</span> Adet)</span>
+                            <span class="food-macros">P: <span class="p-val">0.8</span>g | K: <span class="c-val">4.3</span>g | Y: <span class="f-val">0.2</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">18</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Domates -->
+                    <div class="food-item" data-name="domates" data-base-gram="110" data-base-cal="20" data-base-carb="4.3" data-base-prot="1" data-base-fat="0.2" data-unit="Adet">
+                        <div class="food-info">
+                            <span class="food-title">Domates</span>
+                            <span class="food-meta"><span class="g-val">110</span>g (<span class="q-val">1</span> Adet)</span>
+                            <span class="food-macros">P: <span class="p-val">1.0</span>g | K: <span class="c-val">4.3</span>g | Y: <span class="f-val">0.2</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">20</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Beyaz Ekmek -->
+                    <div class="food-item" data-name="beyaz ekmek" data-base-gram="25" data-base-cal="64" data-base-carb="13.2" data-base-prot="2" data-base-fat="0.4" data-unit="Dilim">
+                        <div class="food-info">
+                            <span class="food-title">Beyaz Ekmek</span>
+                            <span class="food-meta"><span class="g-val">25</span>g (<span class="q-val">1</span> Dilim)</span>
+                            <span class="food-macros">P: <span class="p-val">2.0</span>g | K: <span class="c-val">13.2</span>g | Y: <span class="f-val">0.4</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">64</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Tam Buğday Ekmeği -->
+                    <div class="food-item" data-name="tam buğday ekmeği" data-base-gram="25" data-base-cal="60" data-base-carb="11.5" data-base-prot="2.8" data-base-fat="0.5" data-unit="Dilim">
+                        <div class="food-info">
+                            <span class="food-title">Tam Buğday Ekmeği</span>
+                            <span class="food-meta"><span class="g-val">25</span>g (<span class="q-val">1</span> Dilim)</span>
+                            <span class="food-macros">P: <span class="p-val">2.8</span>g | K: <span class="c-val">11.5</span>g | Y: <span class="f-val">0.5</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">60</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Simit -->
+                    <div class="food-item" data-name="simit" data-base-gram="100" data-base-cal="320" data-base-carb="58" data-base-prot="10" data-base-fat="4.5" data-unit="Adet">
+                        <div class="food-info">
+                            <span class="food-title">Simit</span>
+                            <span class="food-meta"><span class="g-val">100</span>g (<span class="q-val">1</span> Adet)</span>
+                            <span class="food-macros">P: <span class="p-val">10.0</span>g | K: <span class="c-val">58.0</span>g | Y: <span class="f-val">4.5</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">320</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Siyah Zeytin -->
+                    <div class="food-item" data-name="siyah zeytin" data-base-gram="4" data-base-cal="9" data-base-carb="0.2" data-base-prot="0.1" data-base-fat="0.9" data-unit="Adet">
+                        <div class="food-info">
+                            <span class="food-title">Siyah Zeytin</span>
+                            <span class="food-meta"><span class="g-val">4</span>g (<span class="q-val">1</span> Adet)</span>
+                            <span class="food-macros">P: <span class="p-val">0.1</span>g | K: <span class="c-val">0.2</span>g | Y: <span class="f-val">0.9</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">9</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Yeşil Zeytin -->
+                    <div class="food-item" data-name="yeşil zeytin" data-base-gram="4" data-base-cal="6" data-base-carb="0.1" data-base-prot="0.1" data-base-fat="0.6" data-unit="Adet">
+                        <div class="food-info">
+                            <span class="food-title">Yeşil Zeytin</span>
+                            <span class="food-meta"><span class="g-val">4</span>g (<span class="q-val">1</span> Adet)</span>
+                            <span class="food-macros">P: <span class="p-val">0.1</span>g | K: <span class="c-val">0.1</span>g | Y: <span class="f-val">0.6</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">6</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Tane Ceviz -->
+                    <div class="food-item" data-name="tane ceviz" data-base-gram="5" data-base-cal="33" data-base-carb="0.7" data-base-prot="0.8" data-base-fat="3.2" data-unit="Adet">
+                        <div class="food-info">
+                            <span class="food-title">Tane Ceviz</span>
+                            <span class="food-meta"><span class="g-val">5</span>g (<span class="q-val">1</span> Adet)</span>
+                            <span class="food-macros">P: <span class="p-val">0.8</span>g | K: <span class="c-val">0.7</span>g | Y: <span class="f-val">3.2</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">33</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Bal -->
+                    <div class="food-item" data-name="bal" data-base-gram="20" data-base-cal="60" data-base-carb="16" data-base-prot="0" data-base-fat="0" data-unit="Yemek Kaşığı">
+                        <div class="food-info">
+                            <span class="food-title">Bal</span>
+                            <span class="food-meta"><span class="g-val">20</span>g (<span class="q-val">1</span> Yemek Kaşığı)</span>
+                            <span class="food-macros">P: <span class="p-val">0.0</span>g | K: <span class="c-val">16.0</span>g | Y: <span class="f-val">0.0</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">60</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Reçel -->
+                    <div class="food-item" data-name="reçel" data-base-gram="20" data-base-cal="55" data-base-carb="14" data-base-prot="0" data-base-fat="0" data-unit="Yemek Kaşığı">
+                        <div class="food-info">
+                            <span class="food-title">Reçel</span>
+                            <span class="food-meta"><span class="g-val">20</span>g (<span class="q-val">1</span> Yemek Kaşığı)</span>
+                            <span class="food-macros">P: <span class="p-val">0.0</span>g | K: <span class="c-val">14.0</span>g | Y: <span class="f-val">0.0</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">55</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Zeytinyağı -->
+                    <div class="food-item" data-name="zeytinyağı" data-base-gram="10" data-base-cal="88" data-base-carb="0" data-base-prot="0" data-base-fat="10" data-unit="Yemek Kaşığı">
+                        <div class="food-info">
+                            <span class="food-title">Zeytinyağı</span>
+                            <span class="food-meta"><span class="g-val">10</span>g (<span class="q-val">1</span> Yemek Kaşığı)</span>
+                            <span class="food-macros">P: <span class="p-val">0.0</span>g | K: <span class="c-val">0.0</span>g | Y: <span class="f-val">10.0</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">88</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Sahanda Yumurta -->
+                    <div class="food-item" data-name="yumurta sahanda" data-base-gram="60" data-base-cal="110" data-base-carb="0.4" data-base-prot="7.5" data-base-fat="8.6" data-unit="Adet">
+                        <div class="food-info">
+                            <span class="food-title">Sahanda Yumurta</span>
+                            <span class="food-meta"><span class="g-val">60</span>g (<span class="q-val">1</span> Adet)</span>
+                            <span class="food-macros">P: <span class="p-val">7.5</span>g | K: <span class="c-val">0.4</span>g | Y: <span class="f-val">8.6</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">110</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Sade Omlet -->
+                    <div class="food-item" data-name="omlet" data-base-gram="120" data-base-cal="184" data-base-carb="0.8" data-base-prot="13" data-base-fat="14.2" data-unit="Porsiyon">
+                        <div class="food-info">
+                            <span class="food-title">Sade Omlet (2 Yumurtalı)</span>
+                            <span class="food-meta"><span class="g-val">120</span>g (<span class="q-val">1</span> Porsiyon)</span>
+                            <span class="food-macros">P: <span class="p-val">13.0</span>g | K: <span class="c-val">0.8</span>g | Y: <span class="f-val">14.2</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">184</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Hindi Füme -->
+                    <div class="food-item" data-name="hindi füme" data-base-gram="15" data-base-cal="16" data-base-carb="0.1" data-base-prot="2.8" data-base-fat="0.4" data-unit="Dilim">
+                        <div class="food-info">
+                            <span class="food-title">Hindi Füme</span>
+                            <span class="food-meta"><span class="g-val">15</span>g (<span class="q-val">1</span> Dilim)</span>
+                            <span class="food-macros">P: <span class="p-val">2.8</span>g | K: <span class="c-val">0.1</span>g | Y: <span class="f-val">0.4</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">16</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Dana Sosis -->
+                    <div class="food-item" data-name="sosis" data-base-gram="35" data-base-cal="105" data-base-carb="0.8" data-base-prot="4.2" data-base-fat="9.5" data-unit="Adet">
+                        <div class="food-info">
+                            <span class="food-title">Dana Sosis</span>
+                            <span class="food-meta"><span class="g-val">35</span>g (<span class="q-val">1</span> Adet)</span>
+                            <span class="food-macros">P: <span class="p-val">4.2</span>g | K: <span class="c-val">0.8</span>g | Y: <span class="f-val">9.5</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">105</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Patates Kızartması -->
+                    <div class="food-item" data-name="patates kızartması" data-base-gram="80" data-base-cal="250" data-base-carb="31" data-base-prot="2.8" data-base-fat="12.5" data-unit="Porsiyon">
+                        <div class="food-info">
+                            <span class="food-title">Patates Kızartması</span>
+                            <span class="food-meta"><span class="g-val">80</span>g (<span class="q-val">1</span> Porsiyon)</span>
+                            <span class="food-macros">P: <span class="p-val">2.8</span>g | K: <span class="c-val">31.0</span>g | Y: <span class="f-val">12.5</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">250</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Yulaf Ezmesi -->
+                    <div class="food-item" data-name="yulaf ezmesi" data-base-gram="40" data-base-cal="148" data-base-carb="26.4" data-base-prot="5.2" data-base-fat="2.8" data-unit="Porsiyon">
+                        <div class="food-info">
+                            <span class="food-title">Yulaf Ezmesi</span>
+                            <span class="food-meta"><span class="g-val">40</span>g (<span class="q-val">1</span> Porsiyon)</span>
+                            <span class="food-macros">P: <span class="p-val">5.2</span>g | K: <span class="c-val">26.4</span>g | Y: <span class="f-val">2.8</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">148</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Orta Boy Muz -->
+                    <div class="food-item" data-name="orta boy muz" data-base-gram="150" data-base-cal="132" data-base-carb="33" data-base-prot="1.5" data-base-fat="0.4" data-unit="Adet">
+                        <div class="food-info">
+                            <span class="food-title">Orta Boy Muz</span>
+                            <span class="food-meta"><span class="g-val">150</span>g (<span class="q-val">1</span> Adet)</span>
+                            <span class="food-macros">P: <span class="p-val">1.5</span>g | K: <span class="c-val">33.0</span>g | Y: <span class="f-val">0.4</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">132</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Büyük Boy Muz -->
+                    <div class="food-item" data-name="büyük boy muz" data-base-gram="200" data-base-cal="176" data-base-carb="44" data-base-prot="2" data-base-fat="0.6" data-unit="Adet">
+                        <div class="food-info">
+                            <span class="food-title">Büyük Boy Muz</span>
+                            <span class="food-meta"><span class="g-val">200</span>g (<span class="q-val">1</span> Adet)</span>
+                            <span class="food-macros">P: <span class="p-val">2.0</span>g | K: <span class="c-val">44.0</span>g | Y: <span class="f-val">0.6</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">176</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Siyah Çay -->
+                    <div class="food-item" data-name="siyah çay" data-base-gram="100" data-base-cal="1" data-base-carb="0.2" data-base-prot="0" data-base-fat="0" data-unit="Çay Bardağı">
+                        <div class="food-info">
+                            <span class="food-title">Siyah Çay (Şekersiz)</span>
+                            <span class="food-meta"><span class="g-val">100</span>g (<span class="q-val">1</span> Çay Bardağı)</span>
+                            <span class="food-macros">P: <span class="p-val">0.0</span>g | K: <span class="c-val">0.2</span>g | Y: <span class="f-val">0.0</span>g</span>
+                        </div>
+                        <div class="food-controls">
+                            <span class="cal-display"><span class="kcal-val">1</span> kcal</span>
+                            <div class="btn-group">
+                                <button onclick="changeQty(this, -1)">-</button>
+                                <button onclick="changeQty(this, 1)">+</button>
+                            </div>
+                            <button class="select-btn" onclick="selectFood(this)"><i class="fa-solid fa-right-to-bracket"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div id="noFoodResult" class="no-result-message" style="display: none;">
+                    <p>Besin bulunamadı. Listeyi genişletmeye devam ediyoruz!</p>
+                </div>
+            </div>
+
+            <!-- SAĞ SÜTUN: GÜNLÜK TABAK (YAZIO GÜNLÜĞÜ PANELİ) -->
+            <div class="right-column">
+                <div class="diary-card">
+                    <h3><i class="fa-solid fa-basket-shopping"></i> Günlük Tabağınız</h3>
+                    <ul class="diary-list" id="diaryList">
+                        <p class="empty-msg" id="emptyMsg">Tabak henüz boş. Sol taraftan ürün seçip ekleyin.</p>
+                    </ul>
+                    <button class="final-add-btn" id="addBtn" onclick="commitToBudget()" style="display: none;">Tabağı Günlüğüme Ekle</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- AKILLI HESAPLAMA MOTORU (JAVASCRIPT) -->
+    <script>
+        // --- BU ALANI TAMAMEN YENİLİYORUZ ---
+        const todayDate = new Date().toISOString().slice(0, 10);
+        const lastSavedDate = localStorage.getItem('fitLezzetlerSavedDate');
+        let globalTotals;
+
+        if (lastSavedDate !== todayDate) {
+            globalTotals = { cal: 0, carb: 0, prot: 0, fat: 0 };
+            localStorage.setItem('fitLezzetlerTotals', JSON.stringify(globalTotals));
+            localStorage.setItem('fitLezzetlerSavedDate', todayDate);
+        } else {
+            globalTotals = JSON.parse(localStorage.getItem('fitLezzetlerTotals')) || { cal: 0, carb: 0, prot: 0, fat: 0 };
+        }
+
+        let currentPlate = [];
+
+        document.addEventListener("DOMContentLoaded", function() {
+            updateBudgetUI();
+        });
+        // --- YENİLENEN ALAN BURADA BİTİYOR ---
+
+        // Aşağıdaki filterFoods(), changeQty() vb. fonksiyonlarına hiç dokunma, aynen kalsınlar...
+
+        // Canlı Filtreleme Motoru
+        function filterFoods() {
+            var input = document.getElementById('foodSearch');
+            var filter = input.value.toLowerCase();
+            var foodList = document.getElementById('foodList');
+            var items = foodList.getElementsByClassName('food-item');
+            var noResult = document.getElementById('noFoodResult');
+            var searchIcon = document.getElementById('searchIcon');
+            var clearIcon = document.getElementById('clearIcon');
+
+            if (filter === "") {
+                foodList.style.display = "none";
+                noResult.style.display = "none";
+                searchIcon.style.display = "block";  
+                clearIcon.style.display = "none";   
+                return;
+            } else {
+                foodList.style.display = "block";
+                clearIcon.style.display = "block";   
+                searchIcon.style.display = "none";  
+            }
+
+            let hasVisible = false;
+            for (var i = 0; i < items.length; i++) {
+                var name = items[i].getAttribute('data-name');
+                if (name.indexOf(filter) > -1) {
+                    items[i].style.display = "flex";
+                    hasVisible = true;
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+            noResult.style.display = hasVisible ? "none" : "block";
+        }
+
+        // Artı - Eksi Porsiyon Çarpanı
+        function changeQty(button, change) {
+            const item = button.closest('.food-item');
+            
+            const baseGram = parseFloat(item.getAttribute('data-base-gram'));
+            const baseCal = parseFloat(item.getAttribute('data-base-cal'));
+            const baseCarb = parseFloat(item.getAttribute('data-base-carb'));
+            const baseProt = parseFloat(item.getAttribute('data-base-prot'));
+            const baseFat = parseFloat(item.getAttribute('data-base-fat'));
+
+            const qtySpan = item.querySelector('.q-val');
+            let currentQty = parseInt(qtySpan.innerText);
+            let newQty = currentQty + change;
+
+            if (newQty < 1) return;
+
+            qtySpan.innerText = newQty;
+            item.querySelector('.g-val').innerText = (newQty * baseGram);
+            item.querySelector('.kcal-val').innerText = Math.round(newQty * baseCal);
+            item.querySelector('.p-val').innerText = (newQty * baseProt).toFixed(1);
+            item.querySelector('.c-val').innerText = (newQty * baseCarb).toFixed(1);
+            item.querySelector('.f-val').innerText = (newQty * baseFat).toFixed(1);
+        }
+
+        // Seçilen Ürünü Geçici Tabağa Fırlatan Fonksiyon
+        function selectFood(button) {
+            const item = button.closest('.food-item');
+            const title = item.querySelector('.food-title').innerText;
+            const qty = parseInt(item.querySelector('.q-val').innerText);
+            const unit = item.getAttribute('data-unit');
+            
+            const cal = parseInt(item.querySelector('.kcal-val').innerText);
+            const carb = parseFloat(item.querySelector('.c-val').innerText);
+            const prot = parseFloat(item.querySelector('.p-val').innerText);
+            const fat = parseFloat(item.querySelector('.f-val').innerText);
+
+            currentPlate.push({ title, qty, unit, cal, carb, prot, fat });
+
+            resetItemUI(item);
+            renderPlate();
+            clearFoodSearch();
+        }
+
+        // Kartı ekledikten sonra eski 1 adet haline getiren yardımcı kod
+        function resetItemUI(item) {
+            item.querySelector('.q-val').innerText = "1";
+            item.querySelector('.g-val').innerText = item.getAttribute('data-base-gram');
+            item.querySelector('.kcal-val').innerText = item.getAttribute('data-base-cal');
+            item.querySelector('.p-val').innerText = parseFloat(item.getAttribute('data-base-prot')).toFixed(1);
+            item.querySelector('.c-val').innerText = parseFloat(item.getAttribute('data-base-carb')).toFixed(1);
+            item.querySelector('.f-val').innerText = parseFloat(item.getAttribute('data-base-fat')).toFixed(1);
+        }
+
+        // Sağ Tabağı Ekrana Çizen Alan
+        function renderPlate() {
+            const list = document.getElementById('diaryList');
+            const addBtn = document.getElementById('addBtn');
+
+            list.innerHTML = "";
+            
+            if(currentPlate.length === 0) {
+                addBtn.style.display = "none";
+                list.innerHTML = `<p class="empty-msg" id="emptyMsg">Tabak henüz boş. Sol taraftan ürün seçip ekleyin.</p>`;
+                return;
+            }
+
+            addBtn.style.display = "block";
+
+            currentPlate.forEach((food) => {
+                const li = document.createElement('li');
+                li.className = 'diary-item';
+                li.innerHTML = `<span><b>${food.qty} ${food.unit}</b> ${food.title}</span> <span><b>${food.cal} kcal</b></span>`;
+                list.appendChild(li);
+            });
+        }
+
+        // TABAĞI BÜTÇEYE İŞLEYEN KOD (SORUNU ÇÖZEN ARANAN FONKSİYON)
+        function commitToBudget() {
+            currentPlate.forEach(food => {
+                globalTotals.cal += food.cal;
+                globalTotals.carb += food.carb;
+                globalTotals.prot += food.prot;
+                globalTotals.fat += food.fat;
+            });
+
+            // --- BU İKİ SATIRA TARİH DAMGASINI MÜHÜKLEDİK ---
+            localStorage.setItem('fitLezzetlerTotals', JSON.stringify(globalTotals));
+            localStorage.setItem('fitLezzetlerSavedDate', new Date().toISOString().slice(0, 10));
+            
+            updateBudgetUI(); 
+
+            currentPlate = [];
+            renderPlate();
+        }
+
+        // Dairesel Göstergeyi ve Kalan Makroları Güncelleyen Premium Motor
+        function updateBudgetUI() {
+            const targetCalorie = parseInt(localStorage.getItem('fitLezzetlerTargetCal')) || 2000; 
+            const targetCarb = parseInt(localStorage.getItem('fitLezzetlerTargetCarb')) || 200;
+            const targetProt = parseInt(localStorage.getItem('fitLezzetlerTargetProt')) || 120;
+            const targetFat = parseInt(localStorage.getItem('fitLezzetlerTargetFat')) || 70;
+
+            document.getElementById('targetCal').innerText = targetCalorie;
+            document.getElementById('targetCarb').innerText = targetCarb;
+            document.getElementById('targetProt').innerText = targetProt;
+            document.getElementById('targetFat').innerText = targetFat;
+
+            document.getElementById('totalCal').innerText = globalTotals.cal;
+            document.getElementById('takenCarb').innerText = globalTotals.carb.toFixed(0);
+            document.getElementById('takenProt').innerText = globalTotals.prot.toFixed(0);
+            document.getElementById('takenFat').innerText = globalTotals.fat.toFixed(0);
+
+            let remainingCal = targetCalorie - globalTotals.cal;
+            let remainingCarb = targetCarb - globalTotals.carb;
+            let remainingProt = targetProt - globalTotals.prot;
+            let remainingFat = targetFat - globalTotals.fat;
+
+            document.getElementById('remainingCal').innerText = remainingCal;
+            document.getElementById('remCarb').innerText = Math.max(0, remainingCarb).toFixed(0);
+            document.getElementById('remProt').innerText = Math.max(0, remainingProt).toFixed(0);
+            document.getElementById('remFat').innerText = Math.max(0, remainingFat).toFixed(0);
+
+            document.getElementById('carbBar').style.width = Math.min((globalTotals.carb / targetCarb) * 100, 100) + '%';
+            document.getElementById('proteinBar').style.width = Math.min((globalTotals.prot / targetProt) * 100, 100) + '%';
+            document.getElementById('fatBar').style.width = Math.min((globalTotals.fat / targetFat) * 100, 100) + '%';
+
+            // SVG Daire Bükme Alanı
+            const circle = document.getElementById('circleProgress');
+            if (circle) {
+                const radius = circle.r.baseVal.value;
+                const circumference = 2 * Math.PI * radius;
+                let percentage = (globalTotals.cal / targetCalorie) * 100;
+                if (percentage > 100) percentage = 100;
+
+                const offset = circumference - (percentage / 100) * circumference;
+                circle.style.strokeDashoffset = offset;
+
+                if (remainingCal <= 0) {
+                    circle.style.stroke = "#e74c3c";
+                    document.getElementById('remainingCal').style.color = "#e74c3c";
+                } else {
+                    circle.style.stroke = "#2ecc71";
+                    document.getElementById('remainingCal').style.color = "#2d3748";
+                }
+            }
+        }
+
+        function clearFoodSearch() {
+            var input = document.getElementById('foodSearch');
+            input.value = "";
+            filterFoods();
+            input.focus();
+        }
+    </script>
